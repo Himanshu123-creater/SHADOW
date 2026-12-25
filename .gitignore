@@ -29,3 +29,6 @@ Thumbs.db
 
 # Runtime and debug logs
 **/*.log
+
+# Runtime logs
+**/*.log
