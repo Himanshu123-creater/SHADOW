@@ -20,8 +20,6 @@ community:
   - getCommunityStatistics:
 dashboard:
   - getDashboardSummary:
-greeting:
-  - hello:
 scam:
   - analyzeScam:
   - getScanHistory:

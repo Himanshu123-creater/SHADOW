@@ -25,8 +25,6 @@ import 'package:shadow_backend_server/src/generated/community/community_statisti
     as _ig67dekx;
 import 'package:shadow_backend_server/src/generated/dashboard/dashboard_summary.dart'
     as _ihq5tyhy;
-import 'package:shadow_backend_server/src/generated/greetings/greeting.dart'
-    as _ihu1rlkc;
 import 'package:shadow_backend_server/src/generated/scam/scam_scan_record.dart'
     as _i7t32cbo;
 import 'package:shadow_backend_server/src/generated/testing/benchmark_run.dart'
@@ -176,8 +174,6 @@ class TestEndpoints {
 
   late final _DashboardEndpoint dashboard;
 
-  late final _GreetingEndpoint greeting;
-
   late final _ScamEndpoint scam;
 
   late final _BenchmarkEndpoint benchmark;
@@ -203,10 +199,6 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     dashboard = _DashboardEndpoint(
-      endpoints,
-      serializationManager,
-    );
-    greeting = _GreetingEndpoint(
       endpoints,
       serializationManager,
     );
@@ -856,48 +848,6 @@ class _DashboardEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ihq5tyhy.DashboardSummary>);
-        return _localReturnValue;
-      } finally {
-        await _localUniqueSession.close();
-      }
-    });
-  }
-}
-
-class _GreetingEndpoint {
-  _GreetingEndpoint(
-    this._endpointDispatch,
-    this._serializationManager,
-  );
-
-  final _is.EndpointDispatch _endpointDispatch;
-
-  final _is.SerializationManager _serializationManager;
-
-  _ida.Future<_ihu1rlkc.Greeting> hello(
-    _ist.TestSessionBuilder sessionBuilder,
-    String name,
-  ) async {
-    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
-      var _localUniqueSession =
-          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
-            endpoint: 'greeting',
-            method: 'hello',
-          );
-      try {
-        var _localCallContext = await _endpointDispatch.getMethodCallContext(
-          createSessionCallback: (_) => _localUniqueSession,
-          endpointPath: 'greeting',
-          methodName: 'hello',
-          parameters: _ist.testObjectToJson({'name': name}),
-          serializationManager: _serializationManager,
-        );
-        var _localReturnValue =
-            await (_localCallContext.method.call(
-                  _localUniqueSession,
-                  _localCallContext.arguments,
-                )
-                as _ida.Future<_ihu1rlkc.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

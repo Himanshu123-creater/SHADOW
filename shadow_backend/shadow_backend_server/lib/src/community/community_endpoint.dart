@@ -95,7 +95,8 @@ class CommunityEndpoint extends Endpoint {
     return await CommunityReport.db.insertRow(session, report);
   }
 
-  /// Retrieves community scam reports from PostgreSQL, newest first.
+  /// Retrieves APPROVED community scam reports from PostgreSQL, newest first.
+  /// Newly submitted (`REPORTED`) reports are excluded until approved.
   Future<List<CommunityReport>> getReports(
     Session session, {
     String? scamType,
@@ -109,7 +110,8 @@ class CommunityEndpoint extends Endpoint {
         filterType.toLowerCase() != 'all') {
       return await CommunityReport.db.find(
         session,
-        where: (t) => t.scamType.equals(filterType),
+        where: (t) =>
+            t.status.equals('APPROVED') & t.scamType.equals(filterType),
         orderBy: (t) => t.createdAt.desc(),
         limit: safeLimit,
       );
@@ -117,6 +119,7 @@ class CommunityEndpoint extends Endpoint {
 
     return await CommunityReport.db.find(
       session,
+      where: (t) => t.status.equals('APPROVED'),
       orderBy: (t) => t.createdAt.desc(),
       limit: safeLimit,
     );

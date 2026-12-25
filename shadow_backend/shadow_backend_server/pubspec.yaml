@@ -31,14 +31,19 @@ serverpod:
     flutter_build:
       windows: >-
         (if exist web\app rmdir /S /Q web\app)
-        & cd /D ..\shadow_backend_flutter
+        & cd /D ..\..\shadow_app
         & set ARGS=web --base-href /
+        & if defined SHADOW_API_URL set ARGS=web --base-href / --dart-define=SHADOW_API_URL=%SHADOW_API_URL%
         && (call flutter build %ARGS% || (flutter clean && call flutter build %ARGS%))
-        && xcopy /E /I /Y build\web ..\shadow_backend_server\web\app
+        && xcopy /E /I /Y build\web ..\shadow_backend\shadow_backend_server\web\app
       posix: |
-        rm -rf ../shadow_backend_server/web/app
-        cd ../shadow_backend_flutter
-        set -- web --base-href / --output ../shadow_backend_server/web/app
+        rm -rf web/app
+        cd ../../shadow_app
+        if [ -n "${SHADOW_API_URL:-}" ]; then
+          set -- web --base-href / --dart-define=SHADOW_API_URL="$SHADOW_API_URL" --output ../shadow_backend/shadow_backend_server/web/app
+        else
+          set -- web --base-href / --output ../shadow_backend/shadow_backend_server/web/app
+        fi
         flutter build "$@" || { flutter clean && flutter build "$@"; }
 
   # Companion Flutter apps that `serverpod start` can launch (Ctrl+R), keyed

@@ -21,7 +21,6 @@ import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../community/community_endpoint.dart' as _ishdpybd;
 import '../dashboard/dashboard_endpoint.dart' as _izwoh05q;
-import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../scam/scam_endpoint.dart' as _if8qo3p3;
 import '../testing/benchmark_endpoint.dart' as _iyx34npj;
 
@@ -60,12 +59,6 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'dashboard',
-          null,
-        ),
-      'greeting': _il624ik7.GreetingEndpoint()
-        ..initialize(
-          server,
-          'greeting',
           null,
         ),
       'scam': _if8qo3p3.ScamEndpoint()
@@ -503,31 +496,6 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async => (endpoints['dashboard'] as _izwoh05q.DashboardEndpoint)
                   .getDashboardSummary(session),
-        ),
-      },
-    );
-    connectors['greeting'] = _is.EndpointConnector(
-      name: 'greeting',
-      endpoint: endpoints['greeting']!,
-      methodConnectors: {
-        'hello': _is.MethodConnector(
-          name: 'hello',
-          params: {
-            'name': _is.ParameterDescription(
-              name: 'name',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
-                    session,
-                    params['name'],
-                  ),
         ),
       },
     );

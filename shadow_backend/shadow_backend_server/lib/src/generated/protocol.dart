@@ -29,7 +29,6 @@ import 'community/community_report.dart' as _iytgazaf;
 import 'community/community_statistics.dart' as _i788a9de;
 import 'dashboard/dashboard_summary.dart' as _i3wz8gxu;
 import 'dashboard/recent_scan_summary.dart' as _itfzqdpm;
-import 'greetings/greeting.dart' as _izw8z7ou;
 import 'scam/scam_analysis_exception.dart' as _ill3aa2o;
 import 'scam/scam_scan_record.dart' as _iyqm5669;
 import 'testing/benchmark_case_result.dart' as _i3mr2v99;
@@ -40,7 +39,6 @@ export 'community/community_report.dart';
 export 'community/community_statistics.dart';
 export 'dashboard/dashboard_summary.dart';
 export 'dashboard/recent_scan_summary.dart';
-export 'greetings/greeting.dart';
 export 'scam/scam_analysis_exception.dart';
 export 'scam/scam_scan_record.dart';
 export 'testing/benchmark_case_result.dart';
@@ -65,7 +63,6 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i788a9de.CommunityStatistics>,
           _is.getType<_i3wz8gxu.DashboardSummary>,
           _is.getType<_itfzqdpm.RecentScanSummary>,
-          _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_ill3aa2o.ScamAnalysisException>,
           _is.getType<_iyqm5669.ScamScanRecord>,
           _is.getType<_i3mr2v99.BenchmarkCaseResult>,
@@ -76,7 +73,6 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i788a9de.CommunityStatistics?>,
           _is.getType<_i3wz8gxu.DashboardSummary?>,
           _is.getType<_itfzqdpm.RecentScanSummary?>,
-          _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_ill3aa2o.ScamAnalysisException?>,
           _is.getType<_iyqm5669.ScamScanRecord?>,
           _is.getType<_i3mr2v99.BenchmarkCaseResult?>,
@@ -103,7 +99,6 @@ class Protocol extends _is.DatabaseSerializationManager
           'CommunityStatistics',
           'DashboardSummary',
           'RecentScanSummary',
-          'Greeting',
           'ScamAnalysisException',
           'ScamScanRecord',
           'BenchmarkCaseResult',
@@ -630,9 +625,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _itfzqdpm.RecentScanSummary) {
       return _itfzqdpm.RecentScanSummary.fromJson(data) as T;
     }
-    if (t == _izw8z7ou.Greeting) {
-      return _izw8z7ou.Greeting.fromJson(data) as T;
-    }
     if (t == _ill3aa2o.ScamAnalysisException) {
       return _ill3aa2o.ScamAnalysisException.fromJson(data) as T;
     }
@@ -668,9 +660,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_itfzqdpm.RecentScanSummary?>()) {
       return (data != null ? _itfzqdpm.RecentScanSummary.fromJson(data) : null)
           as T;
-    }
-    if (t == _is.getType<_izw8z7ou.Greeting?>()) {
-      return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_ill3aa2o.ScamAnalysisException?>()) {
       return (data != null
@@ -771,7 +760,6 @@ class Protocol extends _is.DatabaseSerializationManager
       _i788a9de.CommunityStatistics => 'CommunityStatistics',
       _i3wz8gxu.DashboardSummary => 'DashboardSummary',
       _itfzqdpm.RecentScanSummary => 'RecentScanSummary',
-      _izw8z7ou.Greeting => 'Greeting',
       _ill3aa2o.ScamAnalysisException => 'ScamAnalysisException',
       _iyqm5669.ScamScanRecord => 'ScamScanRecord',
       _i3mr2v99.BenchmarkCaseResult => 'BenchmarkCaseResult',
@@ -803,8 +791,6 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'DashboardSummary';
       case _itfzqdpm.RecentScanSummary():
         return 'RecentScanSummary';
-      case _izw8z7ou.Greeting():
-        return 'Greeting';
       case _ill3aa2o.ScamAnalysisException():
         return 'ScamAnalysisException';
       case _iyqm5669.ScamScanRecord():
@@ -854,9 +840,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'RecentScanSummary') {
       return deserialize<_itfzqdpm.RecentScanSummary>(data['data']);
-    }
-    if (dataClassName == 'Greeting') {
-      return deserialize<_izw8z7ou.Greeting>(data['data']);
     }
     if (dataClassName == 'ScamAnalysisException') {
       return deserialize<_ill3aa2o.ScamAnalysisException>(data['data']);

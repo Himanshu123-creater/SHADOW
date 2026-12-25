@@ -59,7 +59,7 @@ void main() {
       );
     });
 
-    test('persists reports to PostgreSQL, retrieves by filter/id, and computes stats',
+    test('persists REPORTED submissions, returns only APPROVED in getReports, and computes stats',
         () async {
       final r1 = await endpoints.community.submitReport(
         authedUser,
@@ -85,6 +85,35 @@ void main() {
 
       expect(r1.id, isNotNull);
       expect(r1.status, 'REPORTED');
+      expect(r2.status, 'REPORTED');
+
+      // Newly submitted REPORTED items must NOT appear in public getReports()
+      final unapprovedList = await endpoints.community.getReports(
+        sessionBuilder,
+        scamType: null,
+        limit: 50,
+      );
+      expect(unapprovedList.any((r) => r.id == r1.id), isFalse);
+      expect(unapprovedList.any((r) => r.id == r2.id), isFalse);
+
+      // Approve r1 directly in DB to simulate moderation
+      final session = sessionBuilder.build();
+      try {
+        await CommunityReport.db.updateRow(
+          session,
+          r1.copyWith(status: 'APPROVED'),
+        );
+      } finally {
+        await session.close();
+      }
+
+      final approvedAll = await endpoints.community.getReports(
+        sessionBuilder,
+        scamType: null,
+        limit: 50,
+      );
+      expect(approvedAll.any((r) => r.id == r1.id), isTrue);
+      expect(approvedAll.any((r) => r.id == r2.id), isFalse);
 
       final upiOnly = await endpoints.community.getReports(
         sessionBuilder,
@@ -92,7 +121,6 @@ void main() {
         limit: 50,
       );
       expect(upiOnly.any((r) => r.id == r1.id), isTrue);
-      expect(upiOnly.any((r) => r.id == r2.id), isFalse);
 
       final fetched = await endpoints.community.getReportById(
         sessionBuilder,

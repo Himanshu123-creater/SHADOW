@@ -23,8 +23,6 @@ import 'package:shadow_backend_client/src/protocol/community/community_statistic
     as _iay0tbxs;
 import 'package:shadow_backend_client/src/protocol/dashboard/dashboard_summary.dart'
     as _i46retki;
-import 'package:shadow_backend_client/src/protocol/greetings/greeting.dart'
-    as _i8jwndbj;
 import 'package:shadow_backend_client/src/protocol/scam/scam_scan_record.dart'
     as _i7unxroy;
 import 'package:shadow_backend_client/src/protocol/testing/benchmark_run.dart'
@@ -398,7 +396,8 @@ class EndpointCommunity extends _isc.EndpointRef {
     },
   );
 
-  /// Retrieves community scam reports from PostgreSQL, newest first.
+  /// Retrieves APPROVED community scam reports from PostgreSQL, newest first.
+  /// Newly submitted (`REPORTED`) reports are excluded until approved.
   _ida.Future<List<_i2t2gtdc.CommunityReport>> getReports({
     String? scamType,
     required int limit,
@@ -444,24 +443,6 @@ class EndpointDashboard extends _isc.EndpointRef {
         'dashboard',
         'getDashboardSummary',
         {},
-      );
-}
-
-/// This is an example endpoint that returns a greeting message through
-/// its [hello] method.
-/// {@category Endpoint}
-class EndpointGreeting extends _isc.EndpointRef {
-  EndpointGreeting(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'greeting';
-
-  /// Returns a personalized greeting message: "Hello {name}".
-  _ida.Future<_i8jwndbj.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i8jwndbj.Greeting>(
-        'greeting',
-        'hello',
-        {'name': name},
       );
 }
 
@@ -608,8 +589,6 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointDashboard dashboard = EndpointDashboard(this);
 
-  late final EndpointGreeting greeting = EndpointGreeting(this);
-
   late final EndpointScam scam = EndpointScam(this);
 
   late final EndpointBenchmark benchmark = EndpointBenchmark(this);
@@ -622,7 +601,6 @@ class Client extends _isc.ServerpodClientShared {
     'jwtRefresh': jwtRefresh,
     'community': community,
     'dashboard': dashboard,
-    'greeting': greeting,
     'scam': scam,
     'benchmark': benchmark,
   };
