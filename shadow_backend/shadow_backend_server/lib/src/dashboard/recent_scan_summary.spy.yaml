@@ -1,0 +1,8 @@
+class: RecentScanSummary
+fields:
+  id: int?
+  scanType: String
+  riskLevel: String
+  scamCategory: String
+  language: String
+  createdAt: DateTime

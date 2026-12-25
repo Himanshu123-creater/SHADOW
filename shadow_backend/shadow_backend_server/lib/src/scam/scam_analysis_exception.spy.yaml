@@ -1,0 +1,4 @@
+exception: ScamAnalysisException
+fields:
+  message: String
+  code: String

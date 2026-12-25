@@ -1,0 +1,8 @@
+class: BenchmarkTestCase
+fields:
+  caseCode: String
+  scanType: String
+  language: String
+  inputText: String
+  expectedRiskLevel: String
+  expectedCategory: String

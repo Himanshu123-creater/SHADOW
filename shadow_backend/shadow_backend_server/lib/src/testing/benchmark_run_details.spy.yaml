@@ -1,0 +1,4 @@
+class: BenchmarkRunDetails
+fields:
+  run: BenchmarkRun
+  results: List<BenchmarkCaseResult>

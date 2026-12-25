@@ -1,0 +1,13 @@
+class: DashboardSummary
+fields:
+  totalScans: int
+  highRiskScans: int
+  mediumRiskScans: int
+  lowRiskScans: int
+  messageScans: int
+  linkScans: int
+  totalCommunityReports: int
+  totalBenchmarkRuns: int
+  latestBenchmarkRun: BenchmarkRun?
+  recentScans: List<RecentScanSummary>
+  recentReports: List<CommunityReport>

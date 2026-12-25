@@ -1,0 +1,8 @@
+class: CommunityStatistics
+fields:
+  totalReports: int
+  highRiskReports: int
+  mediumRiskReports: int
+  lowRiskReports: int
+  topCategory: String
+  categoryCounts: Map<String, int>

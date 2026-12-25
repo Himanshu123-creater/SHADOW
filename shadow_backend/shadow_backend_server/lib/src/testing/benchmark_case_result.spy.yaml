@@ -1,0 +1,19 @@
+class: BenchmarkCaseResult
+table: benchmark_case_result
+fields:
+  runId: int, relation(parent=benchmark_run, onDelete=Cascade)
+  caseCode: String
+  scanType: String
+  language: String
+  inputText: String
+  expectedRiskLevel: String
+  actualRiskLevel: String?
+  expectedCategory: String
+  actualCategory: String?
+  passed: bool
+  latencyMs: int
+  errorMessage: String?
+  createdAt: DateTime
+indexes:
+  benchmark_case_run_idx:
+    fields: runId

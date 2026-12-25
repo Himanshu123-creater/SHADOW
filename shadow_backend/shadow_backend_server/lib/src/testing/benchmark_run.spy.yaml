@@ -1,0 +1,23 @@
+class: BenchmarkRun
+table: benchmark_run
+fields:
+  name: String
+  modelUsed: String
+  status: String
+  totalCases: int
+  evaluatedCases: int, default=0
+  passedCases: int
+  failedCases: int
+  errorCases: int
+  accuracy: double
+  completionRate: double, default=0.0
+  precision: double
+  recall: double
+  f1Score: double
+  falsePositives: int
+  falseNegatives: int
+  startedAt: DateTime
+  completedAt: DateTime?
+indexes:
+  benchmark_run_started_idx:
+    fields: startedAt

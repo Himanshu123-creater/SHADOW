@@ -1,0 +1,31 @@
+# Secrets and credentials
+**/passwords.yaml
+**/.env
+**/.env.*
+**/firebase_service_account_key.json
+**/*.jks
+**/*.keystore
+
+# Embedded PostgreSQL and Serverpod runtime artifacts
+**/.serverpod/
+**/*.db
+**/*.db-journal
+**/*.sqlite
+**/*.sqlite3
+
+# Flutter, Dart, and build outputs
+**/.dart_tool/
+**/build/
+**/ephemeral/
+**/coverage/
+
+# IDE and JS tooling
+**/.idea/
+**/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime and debug logs
+**/*.log

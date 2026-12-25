@@ -1,0 +1,32 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+community:
+  - submitReport:
+  - getReports:
+  - getReportById:
+  - getCommunityStatistics:
+dashboard:
+  - getDashboardSummary:
+greeting:
+  - hello:
+scam:
+  - analyzeScam:
+  - getScanHistory:
+  - clearScanHistory:
+benchmark:
+  - startBenchmark:
+  - getBenchmarkResults:
+  - getBenchmarkHistory:

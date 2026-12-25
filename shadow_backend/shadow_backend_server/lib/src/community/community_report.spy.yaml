@@ -1,0 +1,17 @@
+class: CommunityReport
+table: community_report
+fields:
+  reportTitle: String
+  scamType: String
+  description: String
+  suspiciousContent: String?
+  platform: String
+  language: String
+  riskLevel: String
+  status: String
+  createdAt: DateTime
+indexes:
+  community_report_created_idx:
+    fields: createdAt
+  community_report_type_idx:
+    fields: scamType

@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - shadow_backend_client
+  - shadow_backend_server
+  - shadow_backend_flutter
+

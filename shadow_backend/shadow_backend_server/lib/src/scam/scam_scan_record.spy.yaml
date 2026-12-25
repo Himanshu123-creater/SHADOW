@@ -1,0 +1,19 @@
+class: ScamScanRecord
+table: scam_scan_record
+fields:
+  userId: String?
+  scanType: String
+  inputText: String
+  language: String
+  riskLevel: String
+  scamCategory: String
+  indicators: List<String>
+  explanation: String
+  safetyActions: List<String>
+  modelUsed: String
+  createdAt: DateTime
+indexes:
+  scam_scan_created_idx:
+    fields: createdAt
+  scam_scan_user_idx:
+    fields: userId, createdAt
